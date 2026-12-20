@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<title>ZAAD – Taleefan Tijaabo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#FFFFFF;--ink:#14201A;--muted:#5C6B63;--link:#7AA7FF;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+
+/* Jirka taleefanka */
+.device{position:relative;width:374px;height:770px;max-height:calc(100vh - 80px);padding:10px;border-radius:54px;background:linear-gradient(145deg,#4a4d53,#101113 45%,#34373c);box-shadow:0 30px 60px #0003,0 8px 20px #0002,inset 0 0 0 2px #666a70}
+.device::before{content:"";position:absolute;right:-4px;top:170px;width:4px;height:72px;background:#2b2d31;border-radius:0 3px 3px 0}
+.device::after{content:"";position:absolute;left:-4px;top:140px;width:4px;height:120px;background:#2b2d31;border-radius:3px 0 0 3px}
+.phone{position:relative;width:100%;height:100%;border-radius:44px;background:#000;color:#E6E6E6;overflow:hidden;display:flex;flex-direction:column}
+.cam{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#08080b;box-shadow:0 0 0 3px #141418,inset 0 0 4px #1d2b4d;z-index:8}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff14 0%,transparent 32%);z-index:9}
+
+/* Status bar */
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font-size:15px;font-weight:500}
+.ic{display:flex;gap:6px;align-items:center}
+
+/* Recents */
+h1{font-size:36px;font-weight:400;margin:16px 24px 8px;color:#cfcfcf}
+.tabs{display:flex;gap:40px;padding:6px 24px;font-size:17px;color:#888}.tabs b{color:#5b8def;font-weight:500}
+.rec{flex:1;overflow:auto;padding:0 10px;min-height:0}
+.r{display:flex;align-items:center;padding:10px 12px;gap:14px}
+.av{width:44px;height:44px;border-radius:50%;background:#262b36;display:grid;place-items:center;flex:none}
+.r div:nth-child(2){flex:1}
+.r b{display:block;font-weight:400;font-size:20px}.r small{color:#8a8a8a;font-size:14px}.r span{color:#777;font-size:14px}
+
+/* Kiiboodhka */
+.num{height:54px;text-align:center;font-size:34px;letter-spacing:1px;padding-top:8px;color:#fff;border-top:1px solid #1a1a1a}
+.hint{text-align:center;font-size:14px;color:#777;min-height:20px}.hint.lock{color:#FF8A80}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);padding:2px 22px;gap:0}
+.k{background:none;border:0;color:#eee;font:inherit;font-size:30px;height:56px;border-radius:30px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.k small{font-size:10px;color:#888;letter-spacing:2px;margin-top:2px;height:10px}
+.k:active{background:#222}
+.row2{display:flex;justify-content:center;align-items:center;gap:28px;padding:4px 0 6px}
+.call{width:66px;height:66px;border-radius:50%;border:0;background:#1E9E5A;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px #1e9e5a55}
+.call svg{width:30px;height:30px;fill:#fff}
+.del{background:none;border:0;color:#999;font-size:26px;width:50px;cursor:pointer}
+.pill{width:120px;height:5px;background:#bdbdbd;border-radius:3px;margin:6px auto 9px;flex:none}
+
+/* USSD dialog */
+.scrim{position:absolute;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:7}
+.scrim.on{display:flex}
+.ussd{background:#2b2b2d;width:100%;border-radius:28px;padding:24px 22px 8px;box-shadow:0 12px 40px #000a}
+pre{margin:0 0 12px;white-space:pre-wrap;font:inherit;font-size:18px;line-height:1.5;max-height:380px;overflow:auto}
+.ussd input{width:100%;background:none;border:0;border-bottom:2px solid var(--link);color:#E6E6E6;font:inherit;font-size:22px;padding:8px 2px;outline:0}
+.btns{display:flex;justify-content:space-between;margin-top:10px}
+.btns button{background:none;border:0;color:var(--link);font:inherit;font-size:19px;padding:14px 22px;cursor:pointer}
+button:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.tip{font-size:15px;color:var(--muted);text-align:center;max-width:360px;margin:0}
+
+/* Taleefan dhab ah: shaashad buuxda, jir la'aan */
+@media (max-width:480px){
+  body{padding:0;gap:0;justify-content:flex-start}
+  .device{width:100vw;height:100dvh;max-height:none;padding:0;border-radius:0;background:#000;box-shadow:none}
+  .device::before,.device::after,.cam,.glare{display:none}
+  .phone{border-radius:0}.tip,.link{display:none}
+}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="phone">
+    <div class="cam"></div>
+    <div class="glare"></div>
+    <div class="sb">
+      <span id="clock"></span>
+      <span class="ic">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="#ddd"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="17" height="13" viewBox="0 0 24 18" fill="none" stroke="#ddd" stroke-width="2.6" stroke-linecap="round"><path d="M2 6.5a14 14 0 0 1 20 0M6 11a8 8 0 0 1 12 0"/><circle cx="12" cy="15.5" r="1.2" fill="#ddd"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#ddd"/><rect x="2" y="2" width="9" height="8" rx="1.5" fill="#ddd"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#ddd"/></svg>
+      </span>
+    </div>
+    <h1>Recents</h1>
+    <div class="tabs"><b>All</b><span>Missed Calls</span></div>
+    <div class="rec" id="rec"></div>
+    <div class="num" id="num" aria-live="polite"></div>
+    <div class="hint" id="hint"></div>
+    <div class="pad" id="pad"></div>
+    <div class="row2">
+      <span style="width:50px"></span>
+      <button class="call" id="callBtn" type="button" aria-label="Wac"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></button>
+      <button class="del" id="del" type="button" aria-label="Tirtir">⌫</button>
+    </div>
+    <div class="pill"></div>
+    <div class="scrim" id="scrim">
+      <div class="ussd" role="dialog" aria-modal="true">
+        <pre id="txt" aria-live="polite"></pre>
+        <input id="in" inputmode="numeric" autocomplete="off" aria-label="Geli doorashada">
+        <div class="btns"><button id="cancel" type="button">Cancel</button><button id="send" type="button">Send</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="tip">Tuur <b>*222#</b> kadibna riix badhanka cagaarka. PIN tijaabo: 1234.</p>
+<button class="link" id="reset" type="button">Dib u bilow (tijaabo)</button>
+<script>
+const $=s=>document.querySelector(s);
+const m=n=>'$'+n.toFixed(2);
+const ZAAD='*222#';
+const MENU='-- ZAAD SERVICES --\n1. Eeg Hadhaagaaga\n2. Lacag Dirid\n3. Lacag Labixid\n4. Ku libso\n5. Itus Dhaqdhaqaaq\n6. E-Voucher(Recharge)\n7. Maareynta\n8. Darasalam Bank\n9. TAAJ\n00. ka Bax';
+let PIN,bal,tries,locked,hist,s,dial='';
+
+// Saacadda
+function tick(){$('#clock').textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+setInterval(tick,30000);tick();
+
+// Recents (xog tusaale ah)
+const AV='<div class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="#9aa3b2"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z"/></svg></div>';
+$('#rec').innerHTML=[['1','Unknown','12/19'],['*220*6085889*05','Unknown','12/16'],['0634630482','Somalia','12/16'],['122','Unknown','12/15']]
+  .map(r=>`<div class="r">${AV}<div><b>${r[0]}</b><small>${r[1]}</small></div><span>${r[2]}</span></div>`).join('');
+
+// Kiiboodhka (lambar + xarfo sida taleefan dhab ah)
+const LET={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ',0:'+'};
+$('#pad').innerHTML=['1','2','3','4','5','6','7','8','9','*','0','#']
+  .map(k=>`<button class="k" type="button" data-k="${k}">${k}<small>${LET[k]||''}</small></button>`).join('');
+$('#pad').onclick=e=>{const b=e.target.closest('.k');if(b&&dial.length<20){dial+=b.dataset.k;upd()}};
+$('#del').onclick=()=>{dial=dial.slice(0,-1);upd()};
+
+function init(){PIN='1234';bal=125.40;tries=0;locked=false;hist=['Mushahar +$300.00','Airtime -$2.00'];dial='';upd()}
+function upd(){
+  $('#num').textContent=dial;
+  const h=$('#hint');h.className='hint'+(locked?' lock':'');
+  h.textContent=locked?'Akoonka waa xiran yahay':(tries?'PIN khaldan: '+tries+' / 3':'');
+}
+$('#callBtn').onclick=()=>{
+  if(!dial)return;
+  $('#scrim').classList.add('on');
+  if(dial!==ZAAD){dial='';upd();return end('Connection problem or invalid MMI code.')}
+  dial='';upd();start();
+};
+
+// Hubinta iyo adeegyada
+const vAmt=v=>{const a=parseFloat(v);return a>bal?'Hadhaagaagu kuma filna.':(a>0||'Qaddarka waa khalad.')};
+const vTo=v=>/^\d{9,10}$/.test(v)||'Lambarku waa khalad.';
+const pay=(a,t)=>{bal-=a;hist.unshift(t+' -'+m(a))};
+const F={
+ '1':{pin:1,run:()=>'Hadhaagaaga waa '+m(bal)},
+ '2':{q:[['to','Geli lambarka qofka:',vTo],['amt','Geli qaddarka ($):',vAmt]],pin:1,
+   run:d=>{pay(+d.amt,'Dirid '+d.to);return 'Waxaad u dirtay '+m(+d.amt)+' lambarka '+d.to+'. Hadhaagaaga: '+m(bal)}},
+ '3':{q:[['to','Geli koodhka ganacsiga:',v=>/^\d{4,6}$/.test(v)||'Koodhku waa khalad.'],['amt','Geli qaddarka ($):',vAmt]],pin:1,
+   run:d=>{pay(+d.amt,'Bixin '+d.to);return 'Waxaad bixisay '+m(+d.amt)+' koodhka '+d.to+'. Hadhaagaaga: '+m(bal)}},
+ '4':{q:[['amt','Geli qaddarka airtime ($):',vAmt]],pin:1,
+   run:d=>{pay(+d.amt,'Airtime');return 'Airtime '+m(+d.amt)+' waa lagu shubay. Hadhaagaaga: '+m(bal)}},
+ '5':{pin:1,run:()=>'Dhaqdhaqaaqii u dambeeyay:\n'+hist.slice(0,3).join('\n')},
+ '6':{q:[['c','Geli koodhka E-Voucher (12 lambar):',v=>/^\d{12}$/.test(v)||'Koodhku waa khalad.']],run:()=>'Recharge-ku waa guuleystay.'},
+ '7':{q:[['o','-- Maareynta --\n1. Beddel PIN',v=>v==='1'||'Doorashadu waa khalad.'],['nw','Geli PIN cusub (4 lambar):',v=>/^\d{4}$/.test(v)||'PIN-ku waa inuu noqdaa 4 lambar.']],pin:1,
+   run:d=>{PIN=d.nw;return 'PIN-kaaga waa la beddelay.'}},
+ '8':{run:()=>'Darasalam Bank: adeeggan waa tijaabo kaliya.'},
+ '9':{run:()=>'TAAJ: adeeggan waa tijaabo kaliya.'}
+};
+
+// Dialog-ka USSD
+function show(text,err,pin,ended){
+  $('#txt').textContent=text+(err?'\n\n'+err:'');
+  const i=$('#in');i.type=pin?'password':'text';i.value='';i.hidden=!!ended;
+  $('#send').textContent=ended?'OK':'Send';
+  if(!ended)i.focus();
+}
+function end(t){s={v:'end'};show(t,'',false,true)}
+function ask(err){
+  const q=s.f.q&&s.f.q[s.i];
+  if(q){s.v='q';show(q[1],err)}
+  else if(s.f.pin){s.v='pin';show('Geli PIN-kaaga:',err,true)}
+  else end(s.f.run(s.d));
+}
+function wrong(){
+  tries++;upd();
+  if(tries>=3){locked=true;upd();return end('PIN-ka waad khaldantay 3 jeer. Akoonkaaga waa la xiray.')}
+  show('Geli PIN-kaaga:','PIN-ku waa khalad. Waxaa kuu hadhay '+(3-tries)+' isku day.',true);
+}
+function start(){
+  if(locked)return end('Akoonkaaga waa la xiray. La xiriir Telesom.');
+  s={v:'menu'};show(MENU);
+}
+function closeD(){$('#scrim').classList.remove('on')}
+function next(){
+  const val=$('#in').value.trim();
+  if(s.v==='end')return closeD();
+  if(s.v==='menu'){
+    if(val==='00')return closeD();
+    const f=F[val];
+    if(!f)return show(MENU,'Doorashadu waa khalad.');
+    s={v:'q',f,i:0,d:{}};return ask();
+  }
+  if(s.v==='q'){
+    const q=s.f.q[s.i],r=q[2](val);
+    if(r!==true)return ask(r);
+    s.d[q[0]]=val;s.i++;return ask();
+  }
+  if(s.v==='pin'){
+    if(val!==PIN)return wrong();
+    tries=0;upd();end(s.f.run(s.d));
+  }
+}
+$('#send').onclick=next;
+$('#cancel').onclick=closeD;
+$('#in').onkeydown=e=>{if(e.key==='Enter')next()};
+$('#reset').onclick=()=>{init();closeD()};
+init();
+</script>
+</body>
+</html>
